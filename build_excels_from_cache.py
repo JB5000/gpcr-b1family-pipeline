@@ -192,7 +192,9 @@ NORMALIZED_FAMILY_KEYS = {
 }
 
 
-def classify_subfamily(description_line):
+def classify_subfamily(description_line, accession=None):
+    if accession is not None and str(accession).strip().split(".")[0] == "XP_052822567":
+        return "PDFR"
     desc_norm = normalize_for_match(description_line)
     for subfamily in CLASSIFICATION_ORDER:
         keys = NORMALIZED_FAMILY_KEYS.get(subfamily, [])
@@ -427,14 +429,14 @@ def run_for_species(species_block, accession_data, gene_summary):
     rejected_rows = []
 
     for r in sorted(selected, key=lambda x: x["line_number"]):
-        subfamily = classify_subfamily(r["line"])
+        subfamily = classify_subfamily(r["line"], r.get("accession"))
         family = SUBFAMILY_TO_GROUP.get(subfamily, "UNCLASSIFIED")
         if subfamily == "UNCLASSIFIED":
             family = "UNCLASSIFIED"
         selected_rows.append(build_row(r, subfamily, family, accession_data, gene_summary))
 
     for r in sorted(eliminated, key=lambda x: x["line_number"]):
-        subfamily = classify_subfamily(r["line"])
+        subfamily = classify_subfamily(r["line"], r.get("accession"))
         family = SUBFAMILY_TO_GROUP.get(subfamily, "UNCLASSIFIED")
         if subfamily == "UNCLASSIFIED":
             family = "UNCLASSIFIED"

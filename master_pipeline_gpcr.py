@@ -482,7 +482,9 @@ def write_combined_workbook(all_species_data, output_root):
     return output_path
 
 
-def classify_subfamily(description_line):
+def classify_subfamily(description_line, accession=None):
+    if accession is not None and str(accession).strip().split(".")[0] == "XP_052822567":
+        return "PDFR"
     desc_norm = normalize_for_match(description_line)
     for subfamily in CLASSIFICATION_ORDER:
         keys = NORMALIZED_FAMILY_KEYS.get(subfamily, [])
@@ -638,14 +640,14 @@ def run_pipeline(input_file, output_root):
     rejected_rows = []
 
     for r in sorted(selected, key=lambda x: x["order"]):
-        subfamily = classify_subfamily(r["line"])
+        subfamily = classify_subfamily(r["line"], r.get("accession"))
         group = SUBFAMILY_TO_GROUP.get(subfamily, "UNCLASSIFIED")
         if subfamily == "UNCLASSIFIED":
             group = "UNCLASSIFIED"
         selected_rows.append(build_row(r, subfamily, group))
 
     for r in sorted(eliminated, key=lambda x: x["order"]):
-        subfamily = classify_subfamily(r["line"])
+        subfamily = classify_subfamily(r["line"], r.get("accession"))
         group = SUBFAMILY_TO_GROUP.get(subfamily, "UNCLASSIFIED")
         if subfamily == "UNCLASSIFIED":
             group = "UNCLASSIFIED"
