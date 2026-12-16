@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "gpcr-b1family-pipeline"
+message: "Please cite this repository as:"
+authors:
+  - family-names: "Bentes"
+    given-names: "João"
+abstract: "Reproducible pipeline: PHMMER hits to NCBI annotation, Excel reports and phylogenies. Python, MAFFT, FastTree."
+repository-code: "https://github.com/JB5000/gpcr-b1family-pipeline"
